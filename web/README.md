@@ -4,7 +4,7 @@
 npm create astro@latest -- --template basics
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun lol!
+> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun please!
 
 ## 🚀 Project Structure
 
