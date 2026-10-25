@@ -1,5 +1,5 @@
 # Astro Starter Kit: Basics
-
+Guba
 ```sh
 npm create astro@latest -- --template basics
 ```
