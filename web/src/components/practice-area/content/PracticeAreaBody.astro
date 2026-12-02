@@ -1,0 +1,96 @@
+---
+import { PortableText } from 'astro-portabletext';
+import Heading from './Heading.astro';
+import TestimonialsCarousel from './TestimonialsCarousel.astro';
+import CtaBox from './CtaBox.astro';
+import ClosingBox from './ClosingBox.astro';
+import VideoBlock from './VideoBlock.astro';
+import type { PracticeAreaBody } from '@/types';
+
+interface Props {
+  body: PracticeAreaBody;
+}
+
+const { body } = Astro.props;
+
+const components = {
+  block: { h2: Heading, h3: Heading },
+  type: {
+    testimonialsBlock: TestimonialsCarousel,
+    ctaBox: CtaBox,
+    closingBox: ClosingBox,
+    youtubeVideo: VideoBlock,
+  },
+};
+---
+
+{body.length > 0 && (
+  <div class="pa-content">
+    <PortableText value={body} components={components} />
+  </div>
+)}
+
+<style>
+  /* 20px between paragraphs, 40px above headings and blocks */
+  .pa-content > :global(*) {
+    margin-block: 0 20px;
+  }
+
+  .pa-content > :global(:is(h2, h3, h4)) {
+    margin-top: 40px;
+  }
+
+  .pa-content > :global(:is(div, aside, section)) {
+    margin-block: 40px;
+  }
+
+  .pa-content > :global(:first-child) {
+    margin-top: 0;
+  }
+
+  .pa-content > :global(:last-child) {
+    margin-bottom: 0;
+  }
+
+  .pa-content > :global(:is(ul, ol)) :global(li) {
+    margin-bottom: 0;
+  }
+
+  .pa-content :global(h2) {
+    font-family: 'Baskervville', serif;
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #07083D;
+    scroll-margin-top: 120px;
+  }
+
+  .pa-content :global(h3) {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 45px;
+    letter-spacing: 0.115px;
+    color: #07083D;
+    scroll-margin-top: 120px;
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .pa-content :global(h2) {
+      font-size: 30px;
+      line-height: 1em;
+      letter-spacing: 0.075px;
+    }
+
+    .pa-content :global(h3) {
+      font-size: 25px;
+      line-height: 1em;
+    }
+
+    .pa-content {
+      font-size: 16px;
+      letter-spacing: 0.08px;
+    }
+  }
+</style>

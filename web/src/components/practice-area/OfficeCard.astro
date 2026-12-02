@@ -1,0 +1,116 @@
+---
+import SidebarCard from './SidebarCard.astro';
+import type { Office } from '@/types';
+
+interface Props {
+  office: Office;
+}
+
+const { office } = Astro.props;
+const addressLines = (office.address ?? '').split('\n').map((line) => line.trim()).filter(Boolean);
+
+// editors paste the whole iframe code, we only take the maps url from it
+const mapSrc = office.mapEmbed
+  ?.match(/https:\/\/www\.google\.com\/maps\/embed\?pb=[^"'\s<>]+/)?.[0]
+  ?.replace(/&amp;/g, '&');
+---
+
+<SidebarCard title="Office Location">
+  <div class="office">
+    <h3 class="office-name">{office.name}</h3>
+    <address class="office-address">
+      {addressLines.map((line, i) => (
+        <>{line}{i < addressLines.length - 1 && <br />}</>
+      ))}
+    </address>
+    {office.directionsLink && (
+      <a class="office-directions" href={office.directionsLink} target="_blank" rel="noopener noreferrer">
+        Get Directions
+      </a>
+    )}
+  </div>
+
+  {mapSrc && (
+    <iframe
+      class="office-map"
+      src={mapSrc}
+      title={`Map of The Sanders Law Firm ${office.name} office`}
+      width="600"
+      height="335"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen
+    ></iframe>
+  )}
+</SidebarCard>
+
+<style>
+  .office {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .office-name {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: 0.033px;
+    color: #07083D;
+  }
+
+  .office-address {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: 0.09px;
+    color: #121D33;
+  }
+
+  .office-directions {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.0225px;
+    color: #0A8DF5;
+    text-decoration: none;
+    transition: color 300ms;
+  }
+
+  .office-directions:hover,
+  .office-directions:focus {
+    color: #0A8DF5A8;
+  }
+
+  .office-map {
+    display: block;
+    width: 100%;
+    height: 335px;
+    border: 0;
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .office-name {
+      font-size: 18px;
+      line-height: 27px;
+      letter-spacing: 0.018px;
+    }
+
+    .office-address {
+      font-size: 16px;
+      letter-spacing: 0.08px;
+    }
+
+    .office-directions {
+      font-size: 16px;
+      line-height: 18px;
+      letter-spacing: 0.2px;
+    }
+  }
+</style>

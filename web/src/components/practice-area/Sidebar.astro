@@ -1,0 +1,59 @@
+---
+// form card is hidden on tablet/mobile, the bottom CTA has the form there
+import LeadForm from '@components/forms/LeadForm.astro';
+import OfficeCard from './OfficeCard.astro';
+import RelatedPages from './RelatedPages.astro';
+import type { Office, PageLink } from '@/types';
+
+interface Props {
+  office: Office | null;
+  relatedPages: PageLink[];
+}
+
+const { office, relatedPages } = Astro.props;
+---
+
+<aside class="pa-sidebar">
+  <section class="pa-sidebar-form">
+    <h2 class="pa-sidebar-form-title">Get a Free Case Review</h2>
+    <LeadForm id="sidebar" variant="sidebar" submitLabel="Submit" />
+  </section>
+
+  {office && <OfficeCard office={office} />}
+
+  {relatedPages.length > 0 && <RelatedPages pages={relatedPages} />}
+</aside>
+
+<style>
+  .pa-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .pa-sidebar-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 30px 20px;
+    background-color: #0A108C;
+  }
+
+  .pa-sidebar-form-title {
+    margin: 0;
+    font-family: 'Baskervville', serif;
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 50px;
+    letter-spacing: 0.115px;
+    text-align: center;
+    color: #FFFFFF;
+  }
+
+  /* Tablet & mobile */
+  @media (max-width: 1024px) {
+    .pa-sidebar-form {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,133 @@
+---
+// same box everywhere, editors only pick where it goes
+---
+
+<aside class="cta-box">
+  <div class="cta-box-content">
+    <p class="cta-box-heading">We Have Your Back</p>
+    <p class="cta-box-text">
+      Founded in 1967, The Sanders Law Firm has grown into a large, thriving organization of
+      attorneys, paralegals, medical consultants, and support staff – all committed to providing
+      the highest level of legal representation to injured New Yorkers.
+    </p>
+    <a href="https://thesandersfirm.com/contact-us/" class="cta-box-button">Get Help Now</a>
+  </div>
+  <hr class="cta-box-divider" />
+</aside>
+
+<style>
+  .cta-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 30px;
+    background-image: url('/images/lady-justice.webp');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(90deg, #07083D 48%, #F2295B00 100%);
+    pointer-events: none;
+  }
+
+  .cta-box-content {
+    position: relative;
+    width: 60%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 30px;
+    background-image: radial-gradient(at top left, #0A108C 0%, #F2295B00 40%);
+  }
+
+  .cta-box-heading {
+    margin: 0;
+    font-family: 'Baskervville', serif;
+    font-size: 46px;
+    font-weight: 600;
+    line-height: 50px;
+    letter-spacing: 0.115px;
+    color: #FFFFFF;
+  }
+
+  .cta-box-text {
+    margin: 0;
+    color: #FFFFFF;
+  }
+
+  .cta-box-button {
+    display: inline-block;
+    padding: 16px 32px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.225px;
+    color: #0A108C;
+    background-color: #FFFFFF;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 300ms;
+  }
+
+  .cta-box-button:hover,
+  .cta-box-button:focus {
+    color: #FFFFFF;
+    background-color: #0A8DF5;
+    text-decoration: none;
+  }
+
+  .cta-box-divider {
+    position: relative;
+    margin: 0 30px;
+    border: 0;
+    border-top: 5px solid #0A108C;
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .cta-box {
+      background-position: center left;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .cta-box {
+      background-position: top right;
+      background-size: 135% auto;
+      background-color: #07083D;
+    }
+
+    .cta-box::before {
+      background-image: linear-gradient(0deg, #07083D 54%, #F2295B00 100%);
+    }
+
+    .cta-box-content {
+      width: 100%;
+      padding: 220px 20px 20px;
+      background-image: none;
+    }
+
+    .cta-box-heading {
+      font-size: 25px;
+      line-height: 1em;
+    }
+
+    .cta-box-button {
+      font-size: 16px;
+      line-height: 1em;
+      letter-spacing: 0.2px;
+    }
+
+    .cta-box-divider {
+      margin: 0 20px;
+    }
+  }
+</style>

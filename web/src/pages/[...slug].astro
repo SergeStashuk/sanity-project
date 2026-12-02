@@ -1,0 +1,18 @@
+---
+// practice areas: /slug/, /parent/slug/, /es/slug/
+import PracticeAreaLayout from '@layouts/PracticeAreaLayout.astro';
+import TableOfContents from '@components/practice-area/content/TableOfContents.astro';
+import PracticeAreaBody from '@components/practice-area/content/PracticeAreaBody.astro';
+import { fetchPracticeAreaPage } from '@lib/practiceAreas';
+import { extractToc } from '@lib/headings';
+
+const data = await fetchPracticeAreaPage(Astro.params.slug ?? '');
+if (!data) return new Response('Not found', { status: 404 });
+
+const { page, settings, office, relatedPages, body } = data;
+---
+
+<PracticeAreaLayout page={page} office={office} relatedPages={relatedPages} settings={settings}>
+  {page.showToc !== false && <TableOfContents items={extractToc(body)} />}
+  <PracticeAreaBody body={body} />
+</PracticeAreaLayout>

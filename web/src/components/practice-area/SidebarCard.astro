@@ -1,0 +1,49 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="sidebar-card">
+  <h2 class="sidebar-card-title">{title}</h2>
+  <hr class="sidebar-card-divider" />
+  <slot />
+</section>
+
+<style>
+  .sidebar-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 30px 20px;
+    background-color: #FFFFFF;
+  }
+
+  .sidebar-card-title {
+    margin: 0;
+    font-family: 'Baskervville', serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 30px;
+    letter-spacing: 0.042px;
+    color: #07083D;
+  }
+
+  .sidebar-card-divider {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-top: 1px solid #EDEDF4;
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .sidebar-card-title {
+      font-size: 20px;
+      line-height: 24px;
+      letter-spacing: 0.03px;
+    }
+  }
+</style>

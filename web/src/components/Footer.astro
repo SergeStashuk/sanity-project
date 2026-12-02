@@ -1,0 +1,205 @@
+---
+// Footer - The Sanders Law Firm
+---
+
+<footer>
+  <div class="footer-main">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-section">
+          <h4>About The Sanders</h4>
+          <p>The Sanders Law Firm is dedicated to fighting for injured New Yorkers. With decades of experience, we've recovered millions for our clients.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4>Practice Areas</h4>
+          <ul>
+            <li><a href="/practice-areas/personal-injury">Personal Injury</a></li>
+            <li><a href="/practice-areas/car-accidents">Car Accidents</a></li>
+            <li><a href="/practice-areas/medical-malpractice">Medical Malpractice</a></li>
+            <li><a href="/practice-areas/slip-fall">Slip & Fall</a></li>
+            <li><a href="/practice-areas/workers-compensation">Workers' Compensation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/attorneys">Our Attorneys</a></li>
+            <li><a href="/results">Case Results</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Locations</h4>
+          <ul>
+            <li><a href="/locations/manhattan">Manhattan</a></li>
+            <li><a href="/locations/brooklyn">Brooklyn</a></li>
+            <li><a href="/locations/queens">Queens</a></li>
+            <li><a href="/locations/bronx">Bronx</a></li>
+            <li><a href="/locations/long-island">Long Island</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p><strong>Phone:</strong> <a href="tel:+1234567890">(123) 456-7890</a></p>
+          <p><strong>Email:</strong> <a href="mailto:info@sandersfirm.com">info@sandersfirm.com</a></p>
+          <p><strong>Hours:</strong><br>Mon-Fri: 9am-6pm<br>Sat: 10am-4pm</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="bottom-content">
+        <p>&copy; 2026 The Sanders Law Firm. All rights reserved.</p>
+        <nav class="legal-links">
+          <a href="/privacy-policy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a href="/sitemap">Sitemap</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background-color: var(--color-primary);
+    color: white;
+    margin-top: var(--space-3xl);
+  }
+
+  .footer-main {
+    padding: var(--space-3xl) 0 var(--space-2xl);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-2xl);
+  }
+
+  .footer-section h4 {
+    color: white;
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-md);
+    font-weight: 600;
+  }
+
+  .footer-section p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: var(--space-md);
+  }
+
+  .footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .footer-section li {
+    margin-bottom: var(--space-sm);
+  }
+
+  .footer-section a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: color var(--transition-base);
+    font-size: var(--font-size-sm);
+  }
+
+  .footer-section a:hover {
+    color: var(--color-accent);
+  }
+
+  .social-links {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+  }
+
+  .social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    transition: all var(--transition-base);
+  }
+
+  .social-links a:hover {
+    background-color: var(--color-accent);
+    color: white;
+  }
+
+  .footer-bottom {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: var(--space-lg) 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-lg);
+  }
+
+  .bottom-content p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--font-size-sm);
+  }
+
+  .legal-links {
+    display: flex;
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+  }
+
+  .legal-links a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: var(--font-size-sm);
+  }
+
+  .legal-links a:hover {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 768px) {
+    .footer-main {
+      padding: var(--space-2xl) 0 var(--space-lg);
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-xl);
+    }
+
+    .bottom-content {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .legal-links {
+      width: 100%;
+    }
+  }
+</style>

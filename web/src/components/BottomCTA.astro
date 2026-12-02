@@ -1,0 +1,172 @@
+---
+// Case review band with the full form, bottom of the page
+import LeadForm from '@components/forms/LeadForm.astro';
+
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  text?: string;
+}
+
+const {
+  eyebrow = 'Get a Free Case Review',
+  heading = "Don't Pay Unless You Win",
+  text = 'We work on a contingency-fee basis: pay no fees unless you receive a settlement or verdict.',
+} = Astro.props;
+---
+
+<section class="bottom-cta">
+  <div class="bottom-cta-band">
+    <div class="bottom-cta-inner">
+      <div class="bottom-cta-content">
+        <p class="bottom-cta-eyebrow">{eyebrow}</p>
+        <h2 class="bottom-cta-heading">{heading}</h2>
+        {text && <p class="bottom-cta-text">{text}</p>}
+        <div class="bottom-cta-form">
+          <LeadForm id="bottom" variant="full" submitLabel="Get Help Now" />
+        </div>
+      </div>
+
+      <div class="bottom-cta-image" role="img" aria-label="Statue of Liberty"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bottom-cta {
+    padding: 20px;
+    background-color: #EDEDF4;
+  }
+
+  .bottom-cta-band {
+    padding: 0 20px;
+    background-color: #0A108C;
+  }
+
+  .bottom-cta-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .bottom-cta-content {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 50px 0;
+  }
+
+  .bottom-cta-eyebrow {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: 0.02px;
+    color: #FFFFFF;
+  }
+
+  .bottom-cta-heading {
+    margin: 0;
+    font-family: 'Baskervville', serif;
+    font-size: 62px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: normal;
+    color: #FFFFFF;
+  }
+
+  .bottom-cta-text {
+    margin: 30px 0 0 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: 0.09px;
+    color: #FFFFFF;
+  }
+
+  .bottom-cta-form {
+    margin-top: 30px;
+  }
+
+  .bottom-cta-image {
+    flex: 1 1 0;
+    align-self: flex-end;
+    min-height: 930px;
+    background-image: url('/images/Statue-of-Liberty.webp');
+    background-position: bottom center;
+    background-repeat: no-repeat;
+    background-size: contain;
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .bottom-cta-band {
+      padding: 0 40px;
+    }
+
+    .bottom-cta-inner {
+      max-width: 1024px;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .bottom-cta-content {
+      padding: 50px 0 20px 0;
+    }
+
+    .bottom-cta-eyebrow,
+    .bottom-cta-heading,
+    .bottom-cta-text {
+      text-align: center;
+    }
+
+    .bottom-cta-image {
+      align-self: stretch;
+      flex-basis: auto;
+      min-height: 700px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .bottom-cta-band {
+      padding: 0 20px;
+    }
+
+    .bottom-cta-content {
+      padding: 30px 0;
+    }
+
+    .bottom-cta-eyebrow {
+      font-size: 16px;
+      line-height: 30px;
+      letter-spacing: 0.08px;
+    }
+
+    .bottom-cta-heading {
+      font-size: 40px;
+      line-height: 1em;
+      letter-spacing: 0.1px;
+    }
+
+    .bottom-cta-text {
+      margin-top: 20px;
+      font-size: 16px;
+      letter-spacing: 0.08px;
+    }
+
+    .bottom-cta-form {
+      margin-top: 20px;
+    }
+
+    .bottom-cta-image {
+      min-height: 370px;
+    }
+  }
+</style>

@@ -1,0 +1,536 @@
+---
+import { sanityClient } from '@lib/sanity';
+import { linkHref, linkProjection, type SanityLink } from '@lib/links';
+
+interface MenuItem {
+  _key: string;
+  link?: SanityLink;
+  submenu?: (SanityLink & { _key: string })[];
+}
+
+const menu = await sanityClient.fetch<MenuItem[] | null>(
+  `*[_id == "navigation"][0].headerMenu[]{_key, "link": link${linkProjection}, "submenu": submenu[]{_key, ...${linkProjection}}}`,
+);
+
+const items = (menu ?? [])
+  .filter((item) => item.link?.label)
+  .map((item) => ({
+    key: item._key,
+    label: item.link!.label!,
+    href: linkHref(item.link),
+    submenu: (item.submenu ?? [])
+      .map((link) => ({ key: link._key, label: link.label, href: linkHref(link) }))
+      .filter((link) => link.label && link.href),
+  }));
+
+const arrowPath =
+  'M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z';
+---
+
+<div class="header-wrap">
+  <!-- Top Banner -->
+  <div class="top-banner">
+    <div class="top-banner-inner">
+      <p class="top-banner-label">Free consultation 24/7</p>
+      <p class="top-banner-phone"><a href="tel:5165913208">(833) SANDERS</a></p>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="main-header">
+    <div class="header-inner">
+      <a href="/" class="logo">
+        <img src="/images/Sanders-Logo.webp" alt="The Sanders Law Firm" width="700" height="77" class="logo-img" />
+      </a>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Main">
+        <ul class="nav-links">
+          {items.map((item) =>
+            item.submenu.length > 0 ? (
+              <li class="nav-item has-dropdown">
+                {item.href ? (
+                  <a href={item.href} class="nav-link">
+                    {item.label}
+                    <span class="sub-arrow" role="button" tabindex="0" aria-label={`Toggle ${item.label} submenu`} aria-expanded="false">
+                      <svg viewBox="0 0 320 512" aria-hidden="true"><path d={arrowPath}></path></svg>
+                    </span>
+                  </a>
+                ) : (
+                  <a class="nav-link" role="button" tabindex="0" aria-expanded="false">
+                    {item.label}
+                    <span class="sub-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 320 512" aria-hidden="true"><path d={arrowPath}></path></svg>
+                    </span>
+                  </a>
+                )}
+                <ul class="dropdown-menu">
+                  {item.submenu.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+                </ul>
+              </li>
+            ) : (
+              <li class="nav-item"><a href={item.href} class="nav-link">{item.label}</a></li>
+            ),
+          )}
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/search" class="search-btn" aria-label="Search">
+          <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M505 442.7L405.3 343c-4.5-4.5-10.6-7-17-7H372c27.6-35.3 44-79.7 44-128C416 93.1 322.9 0 208 0S0 93.1 0 208s93.1 208 208 208c48.3 0 92.7-16.4 128-44v16.3c0 6.4 2.5 12.5 7 17l99.7 99.7c9.4 9.4 24.6 9.4 33.9 0l28.3-28.3c9.4-9.4 9.4-24.6.1-34zM208 336c-70.7 0-128-57.2-128-128 0-70.7 57.2-128 128-128 70.7 0 128 57.2 128 128 0 70.7-57.2 128-128 128z"></path></svg>
+        </a>
+        <p class="language-link"><a href="/es/">Spanish</a></p>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu Toggle" aria-expanded="false" aria-controls="navMenu">
+        <svg class="icon-open" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M104 333H896C929 333 958 304 958 271S929 208 896 208H104C71 208 42 237 42 271S71 333 104 333ZM104 583H896C929 583 958 554 958 521S929 458 896 458H104C71 458 42 487 42 521S71 583 104 583ZM104 833H896C929 833 958 804 958 771S929 708 896 708H104C71 708 42 737 42 771S71 833 104 833Z"></path></svg>
+          <svg class="icon-close" viewBox="0 0 1000 1000" aria-hidden="true"><path d="M742 167L500 408 258 167C246 154 233 150 217 150 196 150 179 158 167 167 154 179 150 196 150 212 150 229 154 242 171 254L408 500 167 742C138 771 138 800 167 829 196 858 225 858 254 829L496 587 738 829C750 842 767 846 783 846 800 846 817 842 829 829 842 817 846 804 846 783 846 767 842 750 829 737L588 500 833 258C863 229 863 200 833 171 804 137 775 137 742 167Z"></path></svg>
+      </button>
+    </div>
+  </header>
+</div>
+
+<script>
+  const MOBILE_BREAKPOINT = 1024;
+  const menuToggle = document.getElementById('menuToggle');
+  const navMenu = document.getElementById('navMenu');
+
+  menuToggle?.addEventListener('click', () => {
+    const open = menuToggle.getAttribute('aria-expanded') === 'true';
+    menuToggle.setAttribute('aria-expanded', String(!open));
+    navMenu?.classList.toggle('is-open', !open);
+  });
+
+  // tap to open submenus only on mobile, desktop uses hover
+  document.querySelectorAll('.nav-item.has-dropdown').forEach((item) => {
+    const arrow = item.querySelector('.sub-arrow');
+    const toggle = (event: Event) => {
+      if (window.innerWidth > MOBILE_BREAKPOINT) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const open = item.classList.toggle('is-open');
+      arrow?.setAttribute('aria-expanded', String(open));
+    };
+    arrow?.addEventListener('click', toggle);
+    // "Resources" has no href, so the whole link has to toggle it.
+    if (!item.querySelector('.nav-link')?.getAttribute('href')) {
+      item.querySelector('.nav-link')?.addEventListener('click', toggle);
+    }
+  });
+
+  document.addEventListener('click', (event: Event) => {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('.header-inner')) return;
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    navMenu?.classList.remove('is-open');
+  });
+</script>
+
+<style>
+  .header-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* Top Banner */
+  .top-banner {
+    background-color: #0A108C;
+    padding: 10px 40px;
+  }
+
+  .top-banner-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .top-banner-label,
+  .top-banner-phone {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    color: #FFFFFF;
+  }
+
+  .top-banner-label {
+    font-size: 18px;
+    font-weight: 400;
+    text-transform: uppercase;
+    line-height: 30px;
+    letter-spacing: 0.09px;
+  }
+
+  .top-banner-phone {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: 0.033px;
+  }
+
+  .top-banner-phone a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 300ms;
+  }
+
+  .top-banner-phone a:hover,
+  .top-banner-phone a:focus {
+    color: #0A8DF5;
+  }
+
+  /* Main Header */
+  .main-header {
+    background-color: #FFFFFF;
+    padding: 20px 40px;
+  }
+
+  .header-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .logo-img {
+    width: 355px;
+    height: auto;
+  }
+
+  /* Navigation */
+  .nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-item {
+    position: relative;
+    margin: 0 15px;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: 0.09px;
+    color: #121D33;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 300ms;
+  }
+
+  .nav-link:hover,
+  .nav-link:focus,
+  .nav-item:hover > .nav-link {
+    color: #0A8DF5;
+  }
+
+  /* Negative block margins keep the 10px hit-area padding from growing the row. */
+  .sub-arrow {
+    display: flex;
+    align-items: center;
+    line-height: 1;
+    padding: 10px 0 10px 10px;
+    margin-block: -10px;
+  }
+
+  .sub-arrow svg {
+    width: 1em;
+    height: 1em;
+    fill: #0A8DF5;
+  }
+
+  /* Dropdown */
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin: 10px 0 0 0;
+    padding: 0;
+    min-width: 10em;
+    max-width: 20em;
+    list-style: none;
+    background-color: #FFFFFF;
+    box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.2);
+    z-index: 100;
+  }
+
+  .nav-item:hover > .dropdown-menu {
+    display: block;
+  }
+
+  /* fills the 10px gap so the menu does not close on the way down */
+  .dropdown-menu::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -10px;
+    height: 10px;
+  }
+
+  .dropdown-menu li {
+    margin: 0;
+  }
+
+  .dropdown-menu a {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 13px 20px;
+    border-inline-start: 8px solid transparent;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.09px;
+    color: #121D33;
+    text-decoration: none;
+    transition: background-color 300ms, color 300ms;
+  }
+
+  .dropdown-menu a:hover,
+  .dropdown-menu a:focus {
+    background-color: #0A108C;
+    color: #FFFFFF;
+  }
+
+  /* Right Actions */
+  .header-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 30px;
+    width: 120px;
+  }
+
+  .search-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border-radius: 50%;
+    background-color: #0A108C;
+    flex-grow: 0;
+    flex-shrink: 0;
+    transition: background-color 300ms;
+  }
+
+  .search-btn svg {
+    width: 14px;
+    height: 14px;
+    fill: #FFFFFF;
+    display: block;
+  }
+
+  .search-btn:hover,
+  .search-btn:focus {
+    background-color: #0A8DF5;
+  }
+
+  .language-link {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: 0.056px;
+  }
+
+  .language-link a {
+    color: #121D33;
+    text-decoration: none;
+    transition: color 300ms;
+  }
+
+  .language-link a:hover,
+  .language-link a:focus {
+    color: #0A8DF5;
+  }
+
+  /* Burger */
+  .menu-toggle {
+    display: none;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    color: #0A108C;
+    cursor: pointer;
+    margin-left: auto;
+  }
+
+  .menu-toggle svg {
+    width: 22px;
+    height: 22px;
+    fill: #0A108C;
+    display: block;
+  }
+
+  .menu-toggle .icon-close,
+  .menu-toggle[aria-expanded='true'] .icon-open {
+    display: none;
+  }
+
+  .menu-toggle[aria-expanded='true'] .icon-close {
+    display: block;
+  }
+
+  /* Logo shrinks before the burger kicks in */
+  @media (min-width: 1024px) and (max-width: 1135px) {
+    .logo-img {
+      width: 280px;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1244px) {
+    .nav-link,
+    .dropdown-menu a {
+      font-size: 14px;
+    }
+
+    .nav-item {
+      margin: 0 10px;
+    }
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .menu-toggle {
+      display: block;
+      order: 3;
+    }
+
+    .header-actions {
+      order: 2;
+      width: auto;
+      justify-content: flex-end;
+      flex-grow: 1;
+      flex-shrink: 0;
+    }
+
+    .nav-menu {
+      display: none;
+      order: 4;
+      width: 100%;
+    }
+
+    .nav-menu.is-open {
+      display: block;
+    }
+
+    .header-inner {
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+      margin-top: 20px;
+      background-color: #FFFFFF;
+      box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-item {
+      margin: 0;
+    }
+
+    .nav-link {
+      justify-content: center;
+      padding: 10px 20px;
+    }
+
+    .dropdown-menu {
+      position: static;
+      min-width: 0;
+      max-width: none;
+      margin: 0;
+      box-shadow: none;
+    }
+
+    .dropdown-menu::before {
+      content: none;
+    }
+
+    .nav-item:hover > .dropdown-menu {
+      display: none;
+    }
+
+    .nav-item.is-open > .dropdown-menu {
+      display: block;
+    }
+
+    .dropdown-menu a {
+      justify-content: center;
+      padding: 10px 20px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .top-banner {
+      padding: 10px 20px;
+    }
+
+    .top-banner-label {
+      font-size: 14px;
+      line-height: 18px;
+      letter-spacing: 0.05px;
+    }
+
+    .top-banner-phone {
+      font-size: 16px;
+      line-height: 25px;
+      letter-spacing: 0.02px;
+    }
+
+    .main-header {
+      padding: 20px;
+    }
+
+    .logo-img {
+      width: 240px;
+    }
+
+    .header-actions {
+      width: 30px;
+      padding-right: 10px;
+      gap: 0;
+    }
+
+    .search-btn svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .nav-link,
+    .dropdown-menu a {
+      font-size: 16px;
+      letter-spacing: 0.08px;
+    }
+
+    /* hidden on mobile */
+    .language-link {
+      display: none;
+    }
+  }
+</style>

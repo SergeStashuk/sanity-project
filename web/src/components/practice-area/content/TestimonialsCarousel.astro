@@ -1,0 +1,222 @@
+---
+// 1 card on desktop, 2 on tablet, 1 on mobile
+import type { TestimonialsBlock, TestimonialItem } from '@/types';
+
+interface Props {
+  node: TestimonialsBlock;
+}
+
+const testimonials = (Astro.props.node.testimonials ?? []).filter((t): t is TestimonialItem => !!t);
+
+const STAR = 'M13.7347 0L16.8184 9.49047H26.7973L18.7242 15.3559L21.8078 24.8464L13.7347 18.9809L5.66166 24.8464L8.7453 15.3559L0.672226 9.49047H10.6511L13.7347 0Z';
+const STAR_STEP = 29.4695;
+---
+
+{testimonials.length > 0 && (
+  <div class="pa-testimonials" data-testimonials>
+    <ul class="pa-testimonials-track is-unstyled" aria-label="Client testimonials">
+      {testimonials.map((t) => {
+        return (
+          <li class="pa-testimonial">
+            <div class="pa-testimonial-top">
+              {/* always 5 stars */}
+              <svg class="pa-testimonial-stars" viewBox="0 0 146 28" aria-hidden="true">
+                {Array.from({ length: 5 }, (_, i) => (
+                  <path d={STAR} transform={`translate(${i * STAR_STEP} 0)`} />
+                ))}
+              </svg>
+              {t.title && <p class="pa-testimonial-title">{t.title}</p>}
+              <p class="pa-testimonial-text" data-clamp>{t.quote}</p>
+              <button type="button" class="pa-testimonial-toggle" hidden>Show More</button>
+            </div>
+            <p class="pa-testimonial-name">{t.clientName}</p>
+          </li>
+        );
+      })}
+    </ul>
+
+    {testimonials.length > 1 && (
+      <div class="pa-testimonials-dots" aria-hidden="true">
+        {testimonials.map((_, i) => <span class:list={['pa-testimonials-dot', { 'is-active': i === 0 }]} data-index={i} />)}
+      </div>
+    )}
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-testimonials]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('.pa-testimonials-track')!;
+    const slides = [...track.children] as HTMLElement[];
+    const dots = [...root.querySelectorAll<HTMLElement>('.pa-testimonials-dot')];
+
+    // show the button only if the quote is cut off
+    slides.forEach((slide) => {
+      const text = slide.querySelector<HTMLElement>('[data-clamp]')!;
+      const toggle = slide.querySelector<HTMLButtonElement>('.pa-testimonial-toggle')!;
+      requestAnimationFrame(() => {
+        if (text.scrollHeight > text.clientHeight + 4) toggle.hidden = false;
+      });
+      toggle.addEventListener('click', () => {
+        const expanded = text.classList.toggle('is-expanded');
+        toggle.textContent = expanded ? 'Show Less' : 'Show More';
+      });
+    });
+
+    // dots
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: 'smooth' });
+      });
+    });
+    track.addEventListener('scroll', () => {
+      const index = Math.round(track.scrollLeft / (slides[0].offsetWidth || 1));
+      dots.forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+    }, { passive: true });
+  });
+</script>
+
+<style>
+  .pa-testimonials {
+    position: relative;
+  }
+
+  .pa-testimonials-track {
+    display: flex;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .pa-testimonials-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pa-testimonial {
+    flex: 0 0 100%;
+    margin: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 30px 30px 70px;
+    background-color: #FFFFFF;
+  }
+
+  .pa-testimonial-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+  }
+
+  .pa-testimonial-stars {
+    width: auto;
+    height: 28px;
+    margin-bottom: -10px;
+    fill: #0A8DF5;
+  }
+
+  .pa-testimonial-title {
+    margin: 0 0 -15px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 30px;
+    letter-spacing: 0.033px;
+    color: #07083D;
+  }
+
+  .pa-testimonial-text {
+    margin: 0;
+    font-style: italic;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+  }
+
+  .pa-testimonial-text.is-expanded {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+  }
+
+  .pa-testimonial-toggle {
+    margin-top: -20px;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #0A108C;
+    background: none;
+    border-radius: 0;
+    text-decoration: underline;
+  }
+
+  .pa-testimonial-toggle:hover,
+  .pa-testimonial-toggle:focus {
+    color: #0A8DF5;
+    background: none;
+    transform: none;
+  }
+
+  .pa-testimonial-toggle[hidden] {
+    display: none;
+  }
+
+  .pa-testimonial-name {
+    margin: 0;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #0A108C;
+    font-weight: 700;
+  }
+
+  .pa-testimonials-dots {
+    position: absolute;
+    left: 30px;
+    bottom: 25px;
+    display: flex;
+    gap: 6px;
+  }
+
+  .pa-testimonials-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: #0A108C;
+    opacity: 0.2;
+    cursor: pointer;
+    transition: opacity 0.3s;
+  }
+
+  .pa-testimonials-dot.is-active {
+    opacity: 1;
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) and (min-width: 768px) {
+    .pa-testimonial {
+      flex-basis: calc(50% - 5px);
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .pa-testimonial-title {
+      font-size: 18px;
+      line-height: 27px;
+      letter-spacing: 0.018px;
+    }
+
+    .pa-testimonial-text,
+    .pa-testimonial-name {
+      font-size: 16px;
+      letter-spacing: 0.08px;
+    }
+  }
+</style>

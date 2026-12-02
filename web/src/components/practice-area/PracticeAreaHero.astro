@@ -1,0 +1,220 @@
+---
+// skyline image and button are the same on every page
+import { PortableText } from 'astro-portabletext';
+import type { PortableTextBlock } from '@/types';
+
+interface Props {
+  heading: string;
+  intro?: PortableTextBlock[];
+}
+
+const { heading, intro } = Astro.props;
+---
+
+<section class="pa-hero">
+  <div class="pa-hero-inner">
+    <div class="pa-hero-content">
+      <h1 class="pa-hero-title">{heading}</h1>
+
+      {intro && intro.length > 0 && (
+        <div class="pa-hero-intro">
+          <PortableText value={intro} />
+        </div>
+      )}
+
+      <a href="/contact-us/" class="pa-hero-button">Get Help Now</a>
+    </div>
+
+    <div class="pa-hero-media" aria-hidden="true"></div>
+  </div>
+</section>
+
+<style>
+  .pa-hero {
+    position: relative;
+    display: flex;
+    min-height: 50vh;
+    padding: 100px 40px;
+    background-color: #07083D;
+    background-image: url('/images/manhattan.webp');
+    background-position: top right;
+    background-repeat: repeat-x;
+    background-size: auto 100%;
+  }
+
+  .pa-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(7, 8, 61, 1) 45%, rgba(7, 8, 61, 0.6) 70%, rgba(7, 8, 61, 0.6) 80%, rgba(7, 8, 61, 0.9) 100%);
+    pointer-events: none;
+  }
+
+  .pa-hero-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .pa-hero-content {
+    width: 67%;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .pa-hero-media {
+    position: relative;
+    width: 33%;
+  }
+
+  .pa-hero-title {
+    margin: 0;
+    font-family: 'Baskervville', serif;
+    font-size: 68px;
+    font-weight: 600;
+    line-height: 69px;
+    letter-spacing: normal;
+    color: #FFFFFF;
+  }
+
+  .pa-hero-intro {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: 0.09px;
+    color: #FFFFFF;
+  }
+
+  .pa-hero-intro :global(p + p) {
+    margin-top: 1em;
+  }
+
+  .pa-hero-intro :global(a) {
+    color: #FFFFFF;
+    text-decoration: underline;
+    transition: color 0.3s;
+  }
+
+  .pa-hero-intro :global(a:hover),
+  .pa-hero-intro :global(a:focus) {
+    color: #0A8DF5;
+  }
+
+  .pa-hero-button {
+    display: inline-block;
+    padding: 16px 32px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.225px;
+    color: #0A108C;
+    background-color: #FFFFFF;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all 300ms;
+  }
+
+  .pa-hero-button:hover,
+  .pa-hero-button:focus {
+    color: #FFFFFF;
+    background-color: #0A8DF5;
+    box-shadow: 0px 0px 12px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .pa-hero {
+      padding: 80px 0 0 0;
+      background-position: bottom center;
+      background-repeat: no-repeat;
+      background-size: 100% auto;
+    }
+
+    .pa-hero::before {
+      background: linear-gradient(180deg, #07083D 60%, #07083D99 100%);
+    }
+
+    .pa-hero-inner {
+      max-width: 1024px;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .pa-hero-content {
+      width: 100%;
+      padding: 0 40px;
+    }
+
+    .pa-hero-media {
+      width: 100%;
+      min-height: 400px;
+      background-image: url('/images/manhattan.webp');
+      background-position: top center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    .pa-hero-media::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #07083D 0%, #07083D99 70%);
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .pa-hero {
+      padding: 50px 0 0 0;
+      background-image: url('/images/manhattan-mob.webp');
+    }
+
+    .pa-hero::before {
+      background: linear-gradient(180deg, #07083D 80%, #07083D99 100%);
+    }
+
+    .pa-hero-inner {
+      max-width: 767px;
+    }
+
+    .pa-hero-content {
+      align-items: stretch;
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    .pa-hero-title {
+      font-size: 40px;
+      line-height: 1em;
+      letter-spacing: 0.1px;
+      text-align: center;
+    }
+
+    .pa-hero-intro {
+      font-size: 16px;
+      letter-spacing: 0.08px;
+      text-align: center;
+    }
+
+    .pa-hero-button {
+      font-size: 16px;
+      line-height: 1em;
+      letter-spacing: 0.2px;
+      text-align: center;
+    }
+
+    .pa-hero-media {
+      min-height: 280px;
+    }
+  }
+</style>

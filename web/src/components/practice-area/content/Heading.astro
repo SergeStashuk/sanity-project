@@ -1,0 +1,14 @@
+---
+// ids match the old site anchors, so existing #links still work
+import type { BlockProps } from 'astro-portabletext/types';
+import { blockText, slugify } from '@lib/headings';
+import type { PortableTextBlock } from '@/types';
+
+type Props = BlockProps;
+
+const { node } = Astro.props;
+const Tag = node.style === 'h3' ? 'h3' : 'h2';
+const id = slugify(blockText(node as unknown as PortableTextBlock));
+---
+
+<Tag id={id || undefined}><slot /></Tag>

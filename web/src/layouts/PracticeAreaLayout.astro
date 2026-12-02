@@ -1,0 +1,96 @@
+---
+import Layout from './Layout.astro';
+import Breadcrumbs from '@components/practice-area/Breadcrumbs.astro';
+import PracticeAreaHero from '@components/practice-area/PracticeAreaHero.astro';
+import ContentMeta from '@components/practice-area/ContentMeta.astro';
+import Sidebar from '@components/practice-area/Sidebar.astro';
+import BottomCTA from '@components/BottomCTA.astro';
+import type { Office, PageLink, PracticeAreaPage, SiteSettings } from '@/types';
+
+interface Props {
+  page: PracticeAreaPage;
+  office: Office | null;
+  relatedPages: PageLink[];
+  settings?: SiteSettings | null;
+}
+
+const { page, office, relatedPages, settings } = Astro.props;
+
+const title = page.seo?.metaTitle || `${page.title} | The Sanders Law Firm`;
+const description = page.seo?.metaDescription || page.introText;
+const updated = page.lastUpdated || page._updatedAt.slice(0, 10);
+---
+
+<Layout title={title} description={description} lang={page.language} noindex={page.seo?.noindex}>
+  <Breadcrumbs current={page.title} parent={page.parent} />
+
+  <PracticeAreaHero heading={page.hero?.heading || page.title} intro={page.hero?.intro} />
+
+  <section class="pa-body">
+    <div class="pa-body-inner">
+      <div class="pa-main">
+        <ContentMeta reviewer={page.reviewedBy} updated={updated} />
+        <slot />
+      </div>
+
+      <div class="pa-aside">
+        <Sidebar office={office} relatedPages={relatedPages} />
+      </div>
+    </div>
+  </section>
+
+  <BottomCTA text={settings?.bottomCtaText} />
+</Layout>
+
+<style>
+  .pa-body {
+    padding: 40px 40px 80px 40px;
+    background-color: #EDEDF4;
+  }
+
+  .pa-body-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: row;
+    gap: 80px;
+  }
+
+  .pa-main {
+    flex: 0 1 67%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .pa-aside {
+    flex: 0 1 33%;
+    min-width: 0;
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .pa-body {
+      padding: 40px 40px 20px 40px;
+    }
+
+    .pa-body-inner {
+      max-width: 1024px;
+      flex-direction: column;
+    }
+
+    .pa-main,
+    .pa-aside {
+      flex-basis: auto;
+      width: 100%;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .pa-body {
+      padding: 40px 20px;
+    }
+  }
+</style>

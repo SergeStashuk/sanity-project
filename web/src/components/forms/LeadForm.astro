@@ -1,0 +1,278 @@
+---
+// sidebar = one column, full = two columns
+// not connected yet, submit only shows a note
+import { CONSENT_TEXT, INCIDENT_TYPES, leadFormAnchor } from '@lib/leads';
+
+interface Props {
+  id: string;
+  variant?: 'sidebar' | 'full';
+  submitLabel?: string;
+}
+
+const { id, variant = 'full', submitLabel = 'Submit' } = Astro.props;
+
+const fid = (name: string) => `${id}-${name}`;
+---
+
+<div class:list={['lead-form', `lead-form--${variant}`]} id={leadFormAnchor(id)}>
+  <form data-demo-form>
+
+      <div class="lead-form-honeypot" aria-hidden="true">
+        <label for={fid('website')}>Website</label>
+        <input type="text" id={fid('website')} name="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="lead-form-fields">
+        <div class="lead-field lead-field--half">
+          <label for={fid('first-name')}>First Name<span class="req">*</span></label>
+          <input type="text" id={fid('first-name')} name="firstName" autocomplete="given-name" required />
+        </div>
+
+        <div class="lead-field lead-field--half">
+          <label for={fid('last-name')}>Last Name<span class="req">*</span></label>
+          <input type="text" id={fid('last-name')} name="lastName" autocomplete="family-name" required />
+        </div>
+
+        <div class="lead-field lead-field--half">
+          <label for={fid('phone')}>Phone Number<span class="req">*</span></label>
+          <input type="tel" id={fid('phone')} name="phone" autocomplete="tel" required />
+        </div>
+
+        <div class="lead-field lead-field--half">
+          <label for={fid('email')}>Email<span class="req">*</span></label>
+          <input type="email" id={fid('email')} name="email" autocomplete="email" required />
+        </div>
+
+        <div class="lead-field">
+          <label for={fid('incident')}>Tell us what happened<span class="req">*</span></label>
+          <select id={fid('incident')} name="incidentType" required>
+            <option value="" selected disabled>What Happened</option>
+            {INCIDENT_TYPES.map((type) => <option value={type}>{type}</option>)}
+          </select>
+        </div>
+
+        <div class="lead-field">
+          <label for={fid('details')}>Tell us more about your injury<span class="req">*</span></label>
+          <textarea id={fid('details')} name="details" rows="3" required></textarea>
+        </div>
+
+        <fieldset class="lead-field lead-consent">
+          <legend class="visually-hidden">Consent</legend>
+          <input type="checkbox" id={fid('consent')} name="consent" required />
+          <label for={fid('consent')}>{CONSENT_TEXT}<span class="req">*</span></label>
+        </fieldset>
+      </div>
+
+      <div class="lead-form-footer">
+        <button type="submit" class="lead-form-submit">{submitLabel}</button>
+      </div>
+  </form>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-demo-form]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const note = document.createElement('p');
+      note.className = 'lead-form-status';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Demo only: this form is not connected yet.';
+      form.replaceWith(note);
+    });
+  });
+</script>
+
+<style>
+  .lead-form-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+    column-gap: 16px;
+  }
+
+  .lead-form--full .lead-form-fields {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 20px;
+  }
+
+  .lead-field {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .lead-form--full .lead-field--half {
+    grid-column: auto;
+  }
+
+  .lead-field label,
+  .lead-consent {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: 0.056px;
+    color: #FFFFFF;
+  }
+
+  .req {
+    margin-left: 2px;
+  }
+
+  .lead-field input,
+  .lead-field select,
+  .lead-field textarea {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: 0.09px;
+    color: #121D33;
+    background-color: #FFFFFF;
+    border: 1px solid transparent;
+    border-radius: 0;
+  }
+
+  .lead-field textarea {
+    height: 80px;
+    padding: 4px 12px;
+    resize: vertical;
+  }
+
+  .lead-form--full .lead-field input,
+  .lead-form--full .lead-field select {
+    height: 50px;
+  }
+
+  .lead-form--full .lead-field textarea {
+    height: 100px;
+  }
+
+  .lead-field input:focus-visible,
+  .lead-field select:focus-visible,
+  .lead-field textarea:focus-visible,
+  .lead-consent input:focus-visible,
+  .lead-form-submit:focus-visible {
+    outline: 2px solid #0A8DF5;
+    outline-offset: 2px;
+  }
+
+  .lead-consent {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+    border: 0;
+  }
+
+  .lead-consent input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+    padding: 0;
+  }
+
+  .lead-consent label {
+    flex: 1;
+  }
+
+  .lead-form-footer {
+    margin-top: 20px;
+  }
+
+  .lead-form-submit {
+    display: inline-block;
+    padding: 16px 32px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.225px;
+    color: #0A108C;
+    background-color: #FFFFFF;
+    border: 0;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 300ms, color 300ms;
+  }
+
+  .lead-form-submit:hover,
+  .lead-form-submit:focus-visible {
+    color: #FFFFFF;
+    background-color: #0A8DF5;
+  }
+
+  .lead-form--sidebar .lead-form-submit {
+    width: 100%;
+  }
+
+  /* added by the script, so it needs :global */
+  .lead-form :global(.lead-form-status) {
+    margin: 0 0 20px;
+    padding: 12px 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    color: #07083D;
+    background-color: #FFFFFF;
+    border-left: 4px solid #0A8DF5;
+  }
+
+
+  .lead-form-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .lead-form--full .lead-form-footer {
+      text-align: center;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .lead-form--full .lead-form-fields {
+      grid-template-columns: 1fr;
+    }
+
+    .lead-field label,
+    .lead-consent {
+      font-size: 12px;
+      line-height: 15px;
+    }
+
+    .lead-field input,
+    .lead-field select,
+    .lead-field textarea {
+      font-size: 16px;
+      letter-spacing: 0.08px;
+    }
+
+    .lead-form-submit {
+      width: 100%;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+---
+import YouTubeEmbed from './YouTubeEmbed.astro';
+import type { YouTubeVideoBlock } from '@/types';
+
+interface Props {
+  node: YouTubeVideoBlock;
+}
+
+const { url } = Astro.props.node;
+---
+
+<YouTubeEmbed url={url} title="YouTube video" />

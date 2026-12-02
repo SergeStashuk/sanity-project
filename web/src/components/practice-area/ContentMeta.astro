@@ -1,0 +1,101 @@
+---
+interface Props {
+  reviewer?: { name: string; slug?: string } | null;
+  // YYYY-MM-DD
+  updated: string;
+}
+
+const { reviewer, updated } = Astro.props;
+
+// UTC so the date doesn't move a day back in US timezones
+const updatedLabel = new Date(`${updated}T00:00:00Z`).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<div class="pa-meta">
+  {reviewer && (
+    <div class="pa-meta-reviewed">
+      <p>Content Reviewed by:</p>
+      <p class="pa-meta-name">
+        {reviewer.slug ? <a href={`/attorneys/${reviewer.slug}/`}>{reviewer.name}</a> : reviewer.name}
+      </p>
+    </div>
+  )}
+
+  <div class="pa-meta-updated">
+    <p>Date Last Updated:</p>
+    <p class="pa-meta-date"><time datetime={updated}>{updatedLabel}</time></p>
+  </div>
+</div>
+
+<style>
+  .pa-meta {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .pa-meta p {
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: 0.02px;
+    color: #121D33;
+  }
+
+  .pa-meta-reviewed {
+    color: #07083D;
+  }
+
+  .pa-meta-reviewed a {
+    color: #121D33;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .pa-meta-reviewed a:hover {
+    color: #0A8DF5;
+  }
+
+  .pa-meta-updated {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    margin-left: auto;
+  }
+
+  .pa-meta .pa-meta-name,
+  .pa-meta .pa-meta-date {
+    font-weight: 700;
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .pa-meta {
+      align-items: center;
+      gap: 15px;
+    }
+
+    .pa-meta-reviewed,
+    .pa-meta-updated {
+      width: 50%;
+    }
+
+    .pa-meta p {
+      font-size: 14px;
+      line-height: 20px;
+      letter-spacing: 0.018px;
+    }
+
+    .pa-meta-updated p {
+      text-align: end;
+    }
+  }
+</style>

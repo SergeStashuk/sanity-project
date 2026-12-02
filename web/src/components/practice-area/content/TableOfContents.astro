@@ -1,0 +1,103 @@
+---
+import type { TocItem } from '@lib/headings';
+
+interface Props {
+  items: TocItem[];
+  title?: string;
+}
+
+const { items, title = 'Table of Contents' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <details class="pa-toc">
+    <summary class="pa-toc-title">
+      <svg class="pa-toc-icon" viewBox="0 0 512 512" aria-hidden="true">
+        <path d="M504 256c0 137-111 248-248 248S8 393 8 256 119 8 256 8s248 111 248 248zM273 369.9l135.5-135.5c9.4-9.4 9.4-24.6 0-33.9l-17-17c-9.4-9.4-24.6-9.4-33.9 0L256 285.1 154.4 183.5c-9.4-9.4-24.6-9.4-33.9 0l-17 17c-9.4 9.4-9.4 24.6 0 33.9L239 369.9c9.4 9.4 24.6 9.4 34 0z" />
+      </svg>
+      <span>{title}</span>
+    </summary>
+    <nav class="pa-toc-body" aria-label={title}>
+      <ol>
+        {items.map((item) => (
+          <li><a href={`#${item.id}`}>{item.text}</a></li>
+        ))}
+      </ol>
+    </nav>
+  </details>
+)}
+
+<style>
+  .pa-toc {
+    background-color: #FFFFFF;
+  }
+
+  .pa-toc-title {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+    border: 1px solid #EDEDF4;
+    font-family: 'Baskervville', serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 30px;
+    letter-spacing: 0.042px;
+    color: #07083D;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .pa-toc-title::-webkit-details-marker {
+    display: none;
+  }
+
+  .pa-toc-icon {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    fill: #0A108C;
+    transition: transform 0.3s;
+  }
+
+  .pa-toc[open] .pa-toc-icon {
+    transform: rotate(180deg);
+  }
+
+  .pa-toc-body {
+    padding: 20px 30px;
+    border: 1px solid #EDEDF4;
+    border-top: 0;
+  }
+
+  /* lists in nav have no numbers globally, bring them back */
+  .pa-toc-body ol {
+    margin: 0 0 0 var(--space-lg);
+    padding-left: var(--space-md);
+    list-style: decimal;
+  }
+
+  .pa-toc-body li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .pa-toc-title {
+      gap: 20px;
+      padding: 16px;
+      font-size: 20px;
+      line-height: 24px;
+      letter-spacing: 0.03px;
+    }
+
+    .pa-toc-icon {
+      width: 20px;
+      height: 20px;
+    }
+
+    .pa-toc-body {
+      padding: 16px 20px;
+    }
+  }
+</style>

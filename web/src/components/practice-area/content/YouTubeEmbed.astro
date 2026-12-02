@@ -1,0 +1,87 @@
+---
+// thumbnail first, the real player loads on click
+interface Props {
+  url: string;
+  title: string;
+}
+
+const { url, title } = Astro.props;
+
+const videoId = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)?.[1];
+---
+
+{videoId && (
+  <div class="yt-embed" data-video-id={videoId}>
+    <button type="button" class="yt-embed-play" aria-label={`Play video: ${title}`}>
+      <img
+        src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+        alt=""
+        loading="lazy"
+        width="480"
+        height="360"
+      />
+      <svg viewBox="0 0 68 48" aria-hidden="true">
+        <path d="M66.5 7.7c-.8-2.9-3-5.2-5.9-6C55.3.3 34 .3 34 .3S12.7.3 7.4 1.7c-2.9.8-5.1 3.1-5.9 6C.1 13 .1 24 .1 24s0 11 1.4 16.3c.8 2.9 3 5.2 5.9 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.6-1.4c2.9-.8 5.1-3.1 5.9-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="#f00" />
+        <path d="M45 24 27 14v20" fill="#fff" />
+      </svg>
+    </button>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.yt-embed').forEach((wrap) => {
+    wrap.querySelector('button')?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${wrap.dataset.videoId}?autoplay=1`;
+      iframe.title = 'YouTube video player';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      wrap.replaceChildren(iframe);
+    }, { once: true });
+  });
+</script>
+
+<style>
+  .yt-embed {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background-color: #000000;
+  }
+
+  .yt-embed :global(iframe),
+  .yt-embed-play {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .yt-embed-play {
+    overflow: hidden;
+    padding: 0;
+    border-radius: 0;
+    background: #000000;
+  }
+
+  .yt-embed-play:hover {
+    background: #000000;
+    transform: none;
+  }
+
+  .yt-embed-play img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.04); /* hide the letterbox bars baked into YouTube's 4:3 thumbnail */
+  }
+
+  .yt-embed-play svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+  }
+</style>

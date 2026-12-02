@@ -1,0 +1,65 @@
+---
+import SidebarCard from './SidebarCard.astro';
+import { practiceAreaUrl } from '@lib/practiceAreas';
+import type { PageLink } from '@/types';
+
+interface Props {
+  pages: PageLink[];
+}
+
+const { pages } = Astro.props;
+---
+
+<SidebarCard title="Related Pages">
+  <ul class="related">
+    {pages.map((page) => (
+      <li><a href={practiceAreaUrl(page)}>{page.title}</a></li>
+    ))}
+  </ul>
+</SidebarCard>
+
+<style>
+  .related {
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .related a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 30px;
+    letter-spacing: 0.09px;
+    color: #121D33;
+    text-decoration: none;
+    transition: color 300ms;
+  }
+
+  .related a:hover,
+  .related a:focus {
+    color: #0A8DF5;
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .related {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .related {
+      grid-template-columns: 1fr;
+    }
+
+    .related a {
+      font-size: 16px;
+      letter-spacing: 0.08px;
+    }
+  }
+</style>
